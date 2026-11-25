@@ -120,3 +120,41 @@ FROM staging.food_prices_long
 WHERE price_date = DATE '2026-10-01' AND price_per_kg IS NOT NULL
 GROUP BY ticker
 ORDER BY ticker;
+
+
+-- j. check how the aggregate rows are built
+SELECT state, market,
+       ROUND(AVG(price_per_kg) FILTER (WHERE ticker = 'rice'))     AS rice,
+       ROUND(AVG(price_per_kg) FILTER (WHERE ticker = 'beans'))    AS beans,
+       ROUND(AVG(price_per_kg) FILTER (WHERE ticker = 'gari_fao')) AS gari,
+       ROUND(AVG(price_per_kg) FILTER (WHERE ticker = 'maize_fao')) AS maize,
+       ROUND(AVG(price_per_kg) FILTER (WHERE ticker = 'yam'))      AS yam
+FROM staging.food_prices_long
+WHERE price_date = DATE '2026-10-01'
+  AND (state IN ('National Average', 'Market Average', 'Kano State (1)')
+       OR state LIKE 'Geopolitical%')
+GROUP BY state, market
+ORDER BY state, market;
+
+
+-- j. choose the rice series
+SELECT ticker, item_name, pack_size, data_coverage_pct, r2_imputation
+FROM staging.commodity_ref
+ORDER BY ticker;
+
+
+-- k. the World Bank values for the same month (pgAdmin, tab food_affordability)
+SELECT ticker,
+       ROUND(AVG(price_per_kg) FILTER (WHERE state = 'National Average')) AS national_row,
+       ROUND(AVG(price_per_kg) FILTER (WHERE state = 'Lagos'))            AS lagos,
+       ROUND(AVG(price_per_kg) FILTER (WHERE state = 'Kano'))             AS kano
+FROM staging.food_prices_long
+WHERE price_date = DATE '2026-05-01'
+GROUP BY ticker
+ORDER BY ticker;
+
+
+-- l. another check for eggs showing null per kg
+SELECT ROUND(AVG(price_per_piece), 1) AS national_per_egg
+FROM staging.food_prices_long
+WHERE price_date = DATE '2026-05-01' AND ticker = 'eggs' AND state = 'National Average';
