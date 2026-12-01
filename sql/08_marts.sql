@@ -85,3 +85,6 @@ WHERE g.geo_type = 'National average'
   AND f.price_date IN (DATE '2024-07-01', DATE '2025-04-01', DATE '2026-07-01', DATE '2026-10-01')
 GROUP BY ROLLUP (b.item_label)
 ORDER BY GROUPING(b.item_label), 6 DESC;
+
+-- Fix: the "Market Average" series is identical to Abia in all 3,824 item-months, so it is flagged and excluded from comparisons.
+UPDATE marts.dim_geo SET geo_type = 'Duplicate series (excluded)' WHERE geo_type = 'All-market average';
