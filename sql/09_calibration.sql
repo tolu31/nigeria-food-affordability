@@ -42,3 +42,48 @@ ORDER BY f.price_date;
 
 --- checking the factors
 SELECT item_label, wb_price_may26, nbs_price_may26, ROUND(factor, 2) AS factor FROM marts.calibration_factor ORDER BY factor DESC;
+
+
+--- which places are most expensive (October 2026)
+WITH s AS (
+  SELECT g.geo_type,
+         CASE WHEN g.geo_type = 'National average' THEN 'National Average'
+              ELSE COALESCE(g.state, g.geo_name) END AS place,
+         g.geo_id,
+         SUM(f.cost_ngn) AS cost_pub,
+         SUM(f.cost_calibrated) AS cost_cal
+  FROM marts.fact_basket_item_cost f
+  JOIN marts.dim_geo g USING (geo_id)
+  WHERE f.price_date = DATE '2026-10-01'
+  GROUP BY g.geo_type, 2, g.geo_id)
+SELECT geo_type, place, COUNT(*) AS series,
+       ROUND(AVG(cost_pub) * 2500 / e.kcal_per_day) AS published_2500kcal,
+       ROUND(AVG(cost_cal) * 2500 / e.kcal_per_day) AS calibrated_2500kcal,
+       ROUND(70000.0 / (AVG(cost_pub) * 2500 / e.kcal_per_day) * 30, 1) AS days_published
+FROM s CROSS JOIN staging.v_basket_energy e
+GROUP BY geo_type, place, e.kcal_per_day
+ORDER BY geo_type, published_2500kcal DESC;
+
+
+
+--- the fastest-rising places (Jul 2024 to Oct 2026)
+WITH s AS (
+  SELECT CASE WHEN g.geo_type = 'National average' THEN 'National Average'
+              ELSE COALESCE(g.state, g.geo_name) END AS place,
+         g.geo_type, f.geo_id, f.price_date, SUM(f.cost_ngn) AS cost
+  FROM marts.fact_basket_item_cost f
+  JOIN marts.dim_geo g USING (geo_id)
+  WHERE f.price_date IN (DATE '2024-07-01', DATE '2026-10-01')
+  GROUP BY 1, 2, 3, 4),
+a AS (
+  SELECT geo_type, place, price_date, AVG(cost) AS cost FROM s GROUP BY geo_type, place, price_date)
+SELECT geo_type, place,
+       ROUND(MAX(cost) FILTER (WHERE price_date = DATE '2024-07-01') * 2500 / e.kcal_per_day) AS jul_2024,
+       ROUND(MAX(cost) FILTER (WHERE price_date = DATE '2026-10-01') * 2500 / e.kcal_per_day) AS oct_2026,
+       ROUND((MAX(cost) FILTER (WHERE price_date = DATE '2026-10-01')
+            / MAX(cost) FILTER (WHERE price_date = DATE '2024-07-01') - 1) * 100, 1) AS pct_change
+FROM a CROSS JOIN staging.v_basket_energy e
+GROUP BY geo_type, place, e.kcal_per_day
+ORDER BY pct_change DESC;
+
+
