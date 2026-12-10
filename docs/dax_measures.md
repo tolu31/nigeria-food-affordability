@@ -66,3 +66,22 @@ Days Grid = DIVIDE(MAX(WageScenario[Wage]), [Adult Cost 30 Days] * MAX(Household
 
 Wage Needed Grid = [Adult Cost 30 Days] * MAX(HouseholdScenario[People])
 
+
+## Item measures (Drivers page)
+
+Item Cost Scaled =
+VAR raw =
+    AVERAGEX(
+        SUMMARIZE(ItemCost, ItemCost[geo_id], ItemCost[price_date]),
+        IF([Series Selected] = "Calibrated",
+           CALCULATE(SUM(ItemCost[cost_calibrated])),
+           CALCULATE(SUM(ItemCost[cost_published]))))
+RETURN DIVIDE(raw * [Kcal Selected], [Base Kcal])
+
+Item Cost Jul 2024 = CALCULATE([Item Cost Scaled], ALL('Date'), 'Date'[price_date] = DATE(2024, 7, 1))
+
+Item Change Since Jul 2024 = [Item Cost Scaled] - [Item Cost Jul 2024]
+
+Item Share Of Basket = DIVIDE([Item Cost Scaled], CALCULATE([Item Cost Scaled], ALL(ItemCost[item_label])))
+
+Notes: Item Cost Scaled picks the Published or Calibrated cost column from the Series slicer, then scales it by the selected kcal target divided by the base basket kcal. Item Cost Jul 2024 ignores the Date filter, so it stays fixed when the month slicer moves. Item Share Of Basket divides by the total across all items.
