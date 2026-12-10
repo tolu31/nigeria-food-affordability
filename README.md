@@ -42,3 +42,31 @@ National Average, Published series, one adult, 2,500 kcal a day, N per 30 days. 
 - Groundnuts, yam and onions barely moved.
 - Item rows are rounded to the naira, so they can differ from the total by N1 or N2.
 - This shows what the modelled prices say, not why prices moved.
+
+## Where is the basket dearest?
+
+Published series, October 2026, one adult, 2,500 kcal a day. Each state is the average of the markets in the data for that state, so states with more markets are better covered.
+
+| State | Markets averaged | Basket cost, 30 days (N) | Days N70,000 buys | Change since Jul 2024 (%) |
+|---|---|---|---|---|
+| Abia | 1 | 39,825 | 52.7 | -15.1 |
+| Borno | 28 | 39,539 | 53.1 | -10.1 |
+| Adamawa | 7 | 38,047 | 55.2 | -9.4 |
+| Gombe | 1 | 37,520 | 56.0 | -14.4 |
+| Lagos | 1 | 35,335 | 59.4 | -18.9 |
+| Yobe | 18 | 34,524 | 60.8 | -15.8 |
+| Kaduna | 2 | 31,834 | 66.0 | -16.2 |
+| Kano | 2 | 31,183 | 67.3 | -16.1 |
+| Katsina | 2 | 31,155 | 67.4 | -12.6 |
+| Jigawa | 1 | 31,099 | 67.5 | -18.9 |
+| Zamfara | 1 | 30,279 | 69.4 | -17.4 |
+| Sokoto | 1 | 30,053 | 69.9 | -13.2 |
+| Oyo | 1 | 29,183 | 72.0 | -22.0 |
+| Kebbi | 1 | 29,114 | 72.1 | -16.8 |
+| **National average** | | **35,277** | **59.5** | **-14.7** |
+
+- The dearest basket is in Abia (N39,825) and the cheapest in Kebbi (N29,114). Abia's is N10,711, or about 37%, higher. N70,000 covers 52.7 days in Abia and 72.1 days in Kebbi.
+- The basket cost fell in every place, by between 9.4% (Adamawa) and 22.0% (Oyo).
+- Coverage differs a lot: Borno is averaged over 28 markets, Yobe over 18 and Adamawa over 7, while most other states rest on 1 or 2. Single-market states reflect one market and should be read with care.
+- The data also holds zone-level rows (shown on the Places page). They are left out of this table.
+- These are modelled prices for one month. They are not a ranking of living standards.
