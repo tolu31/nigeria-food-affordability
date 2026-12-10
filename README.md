@@ -70,3 +70,40 @@ Published series, October 2026, one adult, 2,500 kcal a day. Each state is the a
 - Coverage differs a lot: Borno is averaged over 28 markets, Yobe over 18 and Adamawa over 7, while most other states rest on 1 or 2. Single-market states reflect one market and should be read with care.
 - The data also holds zone-level rows (shown on the Places page). They are left out of this table.
 - These are modelled prices for one month. They are not a ranking of living standards.
+
+## Scenarios: wage and household size
+
+National Average, October 2026, 2,500 kcal per adult per day. Every household member is assumed to eat like an adult, and the whole wage is assumed to be spent on this basket. N70,000 is the legal minimum wage since July 2024. The other wages are illustrative scenarios, not forecasts, and this project takes no position on what any wage should be.
+
+### Days of the basket a monthly wage buys
+
+Published (lower bound):
+
+| Monthly wage (N) | 1 person | 2 people | 4 people | 6 people |
+|---|---|---|---|---|
+| 70,000 | 59.5 | 29.8 | 14.9 | 9.9 |
+| 100,000 | 85.0 | 42.5 | 21.3 | 14.2 |
+| 150,000 | 127.6 | 63.8 | 31.9 | 21.3 |
+| 300,000 | 255.1 | 127.6 | 63.8 | 42.5 |
+
+Calibrated:
+
+| Monthly wage (N) | 1 person | 2 people | 4 people | 6 people |
+|---|---|---|---|---|
+| 70,000 | 40.0 | 20.0 | 10.0 | 6.7 |
+| 100,000 | 57.2 | 28.6 | 14.3 | 9.5 |
+| 150,000 | 85.8 | 42.9 | 21.4 | 14.3 |
+| 300,000 | 171.6 | 85.8 | 42.9 | 28.6 |
+
+### Wage needed to cover 30 days of the basket
+
+| People in household | Published (N per month) | Calibrated (N per month) |
+|---|---|---|
+| 1 | 35,277 | 52,453 |
+| 2 | 70,554 | 104,906 |
+| 4 | 141,108 | 209,812 |
+| 6 | 211,661 | 314,718 |
+
+- For one adult, the basket takes about half of N70,000 on the Published series and about three quarters on the Calibrated series.
+- A household of 4 needs about 2.0 times N70,000 (Published) to 3.0 times N70,000 (Calibrated) to cover 30 days.
+- Wages in the second table can differ from the first table by N1 because of rounding.
