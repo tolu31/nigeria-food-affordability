@@ -107,3 +107,29 @@ Calibrated:
 - For one adult, the basket takes about half of N70,000 on the Published series and about three quarters on the Calibrated series.
 - A household of 4 needs about 2.0 times N70,000 (Published) to 3.0 times N70,000 (Calibrated) to cover 30 days.
 - Wages in the second table can differ from the first table by N1 because of rounding.
+
+## Recommendations
+
+How to use these results:
+
+- Read Published and Calibrated as a range, not as two competing answers. Published is the lower bound. Neither source is treated as the truth.
+- Compare places and months with care. Single-market states (most of them) reflect one market, and the national figure is the World Bank National Average row, whose construction is not fully documented in the files used here.
+- Check any figure against current local prices before relying on it. A spot check in one Lagos shop (Nov 2026) found garri and white maize within about 3% of the dataset, but fish prices were far above it.
+
+Next steps for the project:
+
+- Add the items the data lacks (cooking oil, vegetables, sugar, salt) as a flagged add-on.
+- Recalibrate to NBS each month as new releases appear, instead of using one month (May 2026).
+- Add a basket builder page so a reader can change quantities.
+- Confirm how the World Bank National Average row is built, and add the FAO/WHO energy references for the 2,500 kcal target.
+
+## Limitations
+
+- Prices are modelled estimates, not observed prices. The World Bank documentation lists data coverage of 6.77% to 28.76% per item, with missing values imputed by a model. Results are associations, not causes.
+- Against NBS (May 2026) the World Bank values are lower on every comparable item, by about 11% to 39%. World Bank fish (about N961 per kg) is far below NBS fish (N5,900 to N7,400); it may be a different product, which is not confirmed.
+- The Calibrated series multiplies each World Bank item by its own fixed factor (fish 6.85, beans 1.64, onions 1.48, rice 1.31, beef 1.29, maize 1.13, gari 1.12, eggs 0.94, yam and groundnuts 1.00), taken from one month (May 2026). It assumes the ratio stays constant over time. Fish, which became dearer, weighs far more in the Calibrated basket than in the Published one, so the Calibrated cost falls by less (-8.7% against -14.7%). It probably understates fish after the June 2026 jump in titus prices.
+- Geography is uneven. The ordinary markets cover only North East, North West, South East and South West states, with no North Central or South South markets. 53 of the 74 series are in Borno, Yobe and Adamawa, which follows where WFP collects prices, not where Nigerians live. The zone rows are single-point series, and there is no North East zone row.
+- The basket quantities and the 2,500 kcal target are assumptions, and the basket is fixed, so results do not show how households change what they buy.
+- Household members are assumed to eat the same as an adult, and the whole wage is assumed to be spent on this basket. The legal minimum is not what everyone is paid.
+- The basket leaves out oil, vegetables, sugar and salt, as well as all non-food costs and cooking fuel, so it is not a nutritionally complete diet.
+- October 2026 is the last complete month. November 2026 is provisional.
