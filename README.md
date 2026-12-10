@@ -133,3 +133,27 @@ Next steps for the project:
 - Household members are assumed to eat the same as an adult, and the whole wage is assumed to be spent on this basket. The legal minimum is not what everyone is paid.
 - The basket leaves out oil, vegetables, sugar and salt, as well as all non-food costs and cooking fuel, so it is not a nutritionally complete diet.
 - October 2026 is the last complete month. November 2026 is provisional.
+
+## Method
+
+1. **Load.** The World Bank Real Time Food Prices file for Nigeria (model-based monthly prices, 74 market, state and zone series, Jan 2007 to Nov 2026) is loaded unchanged, as text, into a raw schema in PostgreSQL. The load is all-or-nothing: a row-count mismatch rolls it back.
+2. **Clean.** Prices are quoted per pack, so they are converted to naira per kg (per egg for eggs). The "Market Average" series is identical to the Abia series in all 3,824 item-months, so it is excluded from comparisons. The quality columns are the same for every series and cannot be used to filter or weight.
+3. **Basket.** Ten staples. The quantities are the analyst's assumptions, not survey data:
+
+| Item | Per adult per 30 days |
+|---|---|
+| Rice (imported) | 5 kg |
+| Beans (cowpea) | 3 kg |
+| Gari (white) | 5 kg |
+| Yam | 5 kg |
+| Maize (white) | 3 kg |
+| Groundnuts (unshelled) | 1 kg |
+| Fish (tilapia, catfish, mackerel as a proxy for titus) | 1.5 kg |
+| Beef | 1 kg |
+| Onions | 1.5 kg |
+| Eggs | 15 (55 g each) |
+
+4. **Energy.** Energy and protein come from the FAO/INFOODS West African Food Composition Table (WAFCT 2019). The base basket gives 2,343.7 kcal and 69.9 g protein per adult per day. Costs are scaled to a target of 2,500 kcal per day (a low case of 2,000 and a high case of 3,000 can be selected).
+5. **Two price series.** Published uses the World Bank prices as given and is the lower bound. Calibrated multiplies each World Bank item series by (NBS May 2026 price / World Bank May 2026 price), which keeps the World Bank trend and fixes the level. Yam and groundnuts have no usable NBS price and keep a factor of 1.
+6. **Days of basket.** Days = wage / (30-day basket cost x household size) x 30. A state's figure is the average of its markets.
+7. **Model and report.** SQL builds staging tables, marts and five views. Power BI reads the views, and its measures are documented in docs/dax_measures.md.
