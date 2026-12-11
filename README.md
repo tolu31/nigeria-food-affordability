@@ -157,3 +157,52 @@ Next steps for the project:
 5. **Two price series.** Published uses the World Bank prices as given and is the lower bound. Calibrated multiplies each World Bank item series by (NBS May 2026 price / World Bank May 2026 price), which keeps the World Bank trend and fixes the level. Yam and groundnuts have no usable NBS price and keep a factor of 1.
 6. **Days of basket.** Days = wage / (30-day basket cost x household size) x 30. A state's figure is the average of its markets.
 7. **Model and report.** SQL builds staging tables, marts and five views. Power BI reads the views, and its measures are documented in docs/dax_measures.md.
+
+## Repository structure
+
+```text
+data/raw/       raw source files (not in the repo)
+docs/           business questions, data source, data notes, method and limitations, DAX measures
+pipeline/       load_raw.py (loads the World Bank file into PostgreSQL), wafct_explore.py, load log
+powerbi/        the Power BI file (local only, not published)
+reports/        report PDF exported from Power BI
+sql/            12 numbered SQL files (below)
+visuals/        page images of the report
+```
+
+| SQL file | What it does |
+|---|---|
+| `01_profile.sql` | Profiles the shape of the raw data |
+| `02_reference.sql` | Pack sizes and quality figures from the World Bank ticker information file |
+| `03_prices_long.sql` | One row per market, month and item, with price per kg (per egg for eggs) |
+| `04_nutrition_ref.sql` | Energy and protein per 100 g edible portion, from WAFCT 2019 |
+| `05_basket_ref.sql` | Basket quantities per adult per 30 days |
+| `06_basket_cost.sql` | Basket cost for one month at National Average prices (change the date in the query) |
+| `07_nbs_scenario.sql` | NBS May 2026 national average prices |
+| `08_marts.sql` | Marts: geography, date and item-level basket cost |
+| `09_calibration.sql` | Calibration factors (NBS / World Bank, May 2026) |
+| `10_analysis.sql` | Days of basket by wage and household size, and the wage needed for 30 days |
+| `11_powerbi_views.sql` | The five views Power BI reads |
+| `12_wage_regimes.sql` | Legal minimum wage in force by month |
+
+## How to reproduce
+
+You need PostgreSQL (built with 18), Python (built with 3.14.3) and, to rebuild the report, Power BI Desktop on Windows.
+
+1. Clone the repository and create the Python environment:
+
+   ```powershell
+   git clone https://github.com/tolu31/nigeria-food-affordability.git
+   cd nigeria-food-affordability
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   ```
+
+2. Create an empty PostgreSQL database called `food_affordability`. Copy `.env.example` to `.env` and put your password in `PGPASSWORD`. The `.env` file is git-ignored and must stay private.
+3. Download the World Bank Nigeria Real Time Food Prices file from the catalogue link in `docs/data_source.md` (read its terms of use first). Put `NGA_RTFP_mkt_2007_2026-11-02.csv` in `data/raw/`. The loader expects exactly one `NGA_RTFP_mkt*.csv` there.
+4. Load the raw data: `python pipeline\load_raw.py`
+5. Connect to `food_affordability` in pgAdmin and run the files in `sql/` in numeric order. Files 01, 06 and 10 are analysis queries. The others build tables, views and marts. Each file's header says what it needs: 04 before 05, 08 after 02 to 05, 09 after 08 (rerun 09 after any rerun of 08) and 11 after 08 and 09.
+6. The `.pbix` file is not published. To rebuild the report, connect Power BI Desktop to the database, load the five views from file 11 and the wage regime table from file 12, add the small slicer tables (KcalTarget, PriceSeries, WageScenario, HouseholdScenario) and recreate the measures from `docs/dax_measures.md`.
+
+The NBS, WFP and WAFCT values used in the project are typed into the SQL files, so those source files are not needed to rerun the pipeline.
