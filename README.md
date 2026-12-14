@@ -206,3 +206,26 @@ You need PostgreSQL (built with 18), Python (built with 3.14.3) and, to rebuild 
 6. The `.pbix` file is not published. To rebuild the report, connect Power BI Desktop to the database, load the five views from file 11 and the wage regime table from file 12, add the small slicer tables (KcalTarget, PriceSeries, WageScenario, HouseholdScenario) and recreate the measures from `docs/dax_measures.md`.
 
 The NBS, WFP and WAFCT values used in the project are typed into the SQL files, so those source files are not needed to rerun the pipeline.
+
+## Sources and terms
+
+| Source | Used for | Link |
+|---|---|---|
+| World Bank Microdata Library, Real Time Food Prices, Nigeria (catalogue 4503), file version 2026-11-02, accessed 17 Nov 2026 | Modelled monthly prices by market, state and zone (the Published series) | https://microdata.worldbank.org/index.php/catalog/4503 |
+| National Bureau of Statistics (NBS), Selected Food Price Watch, May 2026 | National average prices used to calibrate the World Bank series (the Calibrated series) | https://www.nigerianstat.gov.ng |
+| FAO/INFOODS Food Composition Table for Western Africa (WAFCT 2019) | Energy and protein per 100 g edible portion | https://openknowledge.fao.org/handle/20.500.14283/ca7779b |
+| World Food Programme (WFP) food prices for Nigeria, via the Humanitarian Data Exchange | Cross-checks and market geography only | https://data.humdata.org/organization/wfp?vocab_Topics=prices |
+| Maduako and Hamman (2004), Nigerian Journal of Technology 24(2): 12-18 | Groundnut edible portion | |
+| Lagos State price tracker and a one-day shop check, Nov 2026 | Spot checks only | |
+
+Citations:
+
+- Andree, B. P. J. (2021). Monthly food price estimates by product and market (Version 2026-11-02). NGA_2021_RTFP_v02_M. Washington, DC: World Bank Microdata Library. https://doi.org/10.48529/2ZH0-JF55
+- Vincent, A., Grande, F., Compaore, E., et al. (2020). FAO/INFOODS Food Composition Table for Western Africa (2019): User Guide and Condensed Food Composition Table. Rome: FAO.
+
+Terms:
+
+- World Bank data: the catalogue page states that the estimates are built from public data and that the dataset is published as open data, provided without warranty, and it asks users to cite the dataset as above. The Microdata Library terms also say not to imply World Bank endorsement and not to use its logo. Terms: https://microdata.worldbank.org/terms-of-use
+- NBS, WFP and FAO/INFOODS: each publisher sets its own terms of use. Read them before reusing their data.
+- The raw source files are not in this repository. Download them from the publishers.
+- This project is independent. It is not endorsed by the World Bank, NBS, WFP or FAO and uses none of their logos. The figures here are the author's own calculations from modelled and published prices, not official statistics.
