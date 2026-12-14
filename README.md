@@ -226,6 +226,8 @@ Citations:
 Terms:
 
 - World Bank data: the catalogue page states that the estimates are built from public data and that the dataset is published as open data, provided without warranty, and it asks users to cite the dataset as above. The Microdata Library terms also say not to imply World Bank endorsement and not to use its logo. Terms: https://microdata.worldbank.org/terms-of-use
-- NBS, WFP and FAO/INFOODS: each publisher sets its own terms of use. Read them before reusing their data.
+- WFP food prices are published on the Humanitarian Data Exchange under Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO). Source: World Food Programme (WFP), via the Humanitarian Data Exchange.
+- NBS and FAO/INFOODS: each publisher sets its own terms of use. Read them before reusing their data.
+- The World Bank updates this dataset about weekly, so a download made later can give slightly different numbers from those shown here. This project used the 2026-11-02 file.
 - The raw source files are not in this repository. Download them from the publishers.
 - This project is independent. It is not endorsed by the World Bank, NBS, WFP or FAO and uses none of their logos. The figures here are the author's own calculations from modelled and published prices, not official statistics.
