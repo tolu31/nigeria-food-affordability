@@ -1,4 +1,4 @@
-# Method and limitations (working draft, updated 1 Dec 2026)
+# Method and limitations (updated 14 Dec 2026)
 
 ## Question
 How many days of a basic staples basket does the Nigerian national minimum wage buy, for one adult and for a household, across Nigeria and over time? All figures are estimates. Scenarios are shown side by side, with no policy position.
@@ -62,3 +62,9 @@ The N70,000 national minimum wage was agreed on 18 July 2024 and signed on 29 Ju
 
 ## Sources
 World Bank Microdata Library, Nigeria Real Time Food Prices (catalogue 4503). NBS Selected Food Price Watch, May 2026. WFP food prices for Nigeria (HDX). FAO/INFOODS West African Food Composition Table 2019. Maduako and Hamman (2004). Lagos State price tracker (Nov 2026), used only as a spot check.
+
+## Update 14 Dec 2026
+- Final results and the report are in the README, the PDF in reports/ and the page images in visuals/.
+- Sources, citations and terms are listed in the README and in docs/data_source.md. The WFP data are published under CC BY-IGO; the NBS and FAO terms should be read before reuse.
+- The World Bank beans series is labelled "Beans (red)"; the basket uses the WAFCT cowpea entry (cowpea assumed).
+- The gap between the Published (-14.7%) and Calibrated (-8.7%) change comes from the item factors above, mainly fish.

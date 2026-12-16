@@ -35,3 +35,10 @@
 - Eggs: World Bank N219 per egg; NBS N205 (crate of 30 divided by 30) or N261 (single egg).
 - Proposed approach: show results at World Bank prices and at NBS May 2026 prices side by side, as a range. Neither source is treated as the truth.
 - WFP observed prices stop in January 2023 for Lagos, Kano and most states. For that month the World Bank values match WFP within about 3%, except Kano maize (+14%). WFP is an input to the World Bank model, so this is not an independent test.
+
+## Update 14 Dec 2026
+- The World Bank labels the beans series "Beans (red)". The basket uses the WAFCT cowpea entry (cowpea assumed), so the beans figures are an approximation.
+- The World Bank dataset is live and updated about weekly. This project uses the 2026-11-02 file (accessed 2026-11-17), so a later download can differ slightly.
+- Published and Calibrated change differently from Jul 2024 to Oct 2026 (-14.7% and -8.7%) because Calibrated multiplies each item by its own fixed factor. Fish (factor 6.85) rose about 51% and weighs far more in the Calibrated basket.
+- State figures are averages of a state's markets: Borno 28, Yobe 18, Adamawa 7, Kaduna, Kano and Katsina 2 each, every other state 1.
+- The six-state-free ordinary markets cover only North East, North West, South East and South West states. There are no North Central or South South markets.
